@@ -169,3 +169,18 @@ function calcularpintura(){
 }
 
 
+// -----------------------------------------
+// Funcionalidad Nueva: El obrero o usuario puede crear su propia formula:
+
+function guardarFormulaPersonalizada(bolsasCemento, metrosArena, metrosPiedra) {
+    var nuevaFormula = {
+        cemento: bolsasCemento,
+        arena: metrosArena,
+        piedra: metrosPiedra
+    };
+    // Se guarda en la memoria física del celular para siempre, no necesita internet
+    localStorage.setItem('mi_formula_hormigon', JSON.stringify(nuevaFormula));
+    
+    // Recalculamos al instante con los nuevos valores del usuario
+    CalcularVolumen();
+}
